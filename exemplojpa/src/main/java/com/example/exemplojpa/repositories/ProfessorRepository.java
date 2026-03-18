@@ -1,0 +1,28 @@
+package com.example.exemplojpa.repositories;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import com.example.exemplojpa.models.Professor;
+
+import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
+
+@Repository
+public class ProfessorRepository {
+    @Autowired
+    private EntityManager entityManager;
+
+    @Transactional
+    public Professor salvar(Professor professor) {
+        return entityManager.merge(professor);
+    }
+
+    public List<Professor> listar() {
+        return entityManager.createQuery(
+                "FROM Professor p", Professor.class).getResultList();
+    }
+
+}
